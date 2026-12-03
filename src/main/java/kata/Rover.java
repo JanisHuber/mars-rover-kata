@@ -17,7 +17,7 @@ public class Rover {
     public void drive(Command command) {
         updateLocation(command.executeOn(location));
     }
-
+    // tell dont ask
     private void updateLocation(Location location) {
         this.location = location.wrappedIn(grid);
     }

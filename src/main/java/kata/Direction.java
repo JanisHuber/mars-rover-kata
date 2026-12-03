@@ -1,6 +1,7 @@
 package kata;
 
 public enum Direction {
+    // Step in Direction einbauen Tell dont ask
     North(new Step(0, 1)),
     East(new Step(1, 0)),
     South(new Step(0, -1)),
@@ -17,16 +18,8 @@ public enum Direction {
         this.step = step;
     }
 
-    public Step step() {
-        return step;
-    }
-
-    public Step reverseStep() {
-        return step.reverse();
-    }
-
     private static final Direction[] CLOCKWISE = values();
-
+    // Links rechts in direction einbauen statt direction holen darauf acten und speichern
     public Direction right() {
         if (ordinal() == UPPER_BOUND_OF_DIRECTIONS) {
             return North;
@@ -39,5 +32,9 @@ public enum Direction {
             return West;
         }
         return CLOCKWISE[(ordinal() + COUNTER_CLOCKWISE_MOVEMENT_INT)];
+    }
+
+    public Position calculateStep(Position position) {
+        return position.plus(step);
     }
 }

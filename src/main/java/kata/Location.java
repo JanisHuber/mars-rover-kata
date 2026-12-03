@@ -12,11 +12,11 @@ public class Location {
     }
 
     public Location forwards() {
-        return new Location(position.plus(direction.step()), direction);
+        return new Location(direction.calculateStep(position), direction);
     }
 
     public Location backwards() {
-        return new Location(position.plus(direction.reverseStep()), direction);
+        return new Location(oppositeDirection().calculateStep(position), direction);
     }
 
     public Location wrappedIn(Grid grid) {
@@ -29,6 +29,10 @@ public class Location {
 
     public Location turnRight() {
         return new Location(position, direction.right());
+    }
+
+    private Direction oppositeDirection() {
+        return direction.left().left();
     }
 
     @Override

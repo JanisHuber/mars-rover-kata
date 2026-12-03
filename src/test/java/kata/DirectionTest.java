@@ -29,14 +29,4 @@ class DirectionTest {
     void left_returnsNextDirectionCounterClockwise(Direction start, Direction expected) {
         assertEquals(expected, start.left());
     }
-
-    @Test
-    void step_north_increasesY() {
-        assertEquals(new Step(0, 1), Direction.North.step());
-    }
-
-    @Test
-    void step_east_increasesX() {
-        assertEquals(new Step(1, 0), Direction.East.step());
-    }
 }

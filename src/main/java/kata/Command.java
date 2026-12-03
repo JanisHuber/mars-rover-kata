@@ -2,6 +2,7 @@ package kata;
 
 import java.util.Arrays;
 
+//statt primitve char entsprechende Klasse
 public enum Command {
     FORWARDS('f') {
         @Override
@@ -41,6 +42,6 @@ public enum Command {
     Command(char symbol) {
         this.symbol = symbol;
     }
-
+    // AUch hier tell dont ask
     public abstract Location executeOn(Location location);
 }
