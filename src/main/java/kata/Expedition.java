@@ -11,7 +11,7 @@ public class Expedition {
     }
 
     public Location sendExpedition(List<Character> commands) {
-        rover.drive(CommandList.of(commands));
+        rover.drive(new CommandList(commands));
 
         return rover.location();
     }

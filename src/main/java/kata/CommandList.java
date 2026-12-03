@@ -1,17 +1,19 @@
 package kata;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
-public record CommandList(List<Command> commands) {
+public final class CommandList {
 
-    public static CommandList of(List<Character> input) {
-        List<Command> resultList = new ArrayList<>();
+    private final List<Command> commands;
 
-        input.stream().forEach(character -> {
-            resultList.add(Command.of(character));
-        });
+    public CommandList(List<Character> symbols) {
+        this.commands = symbols.stream()
+                .map(Command::of)
+                .toList();
+    }
 
-        return new CommandList(resultList);
+    public void forEach(Consumer<Command> action) {
+        commands.forEach(action);
     }
 }

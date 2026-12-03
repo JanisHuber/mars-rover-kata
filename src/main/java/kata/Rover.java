@@ -11,7 +11,7 @@ public class Rover {
     }
 
     public void drive(CommandList commands) {
-        commands.commands().forEach(this::drive);
+        commands.forEach(this::drive);
     }
 
     public void drive(Command command) {
